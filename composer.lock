@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "fede13712b5d0647905304a2184b0449",
+    "content-hash": "646db758a3f1769805b00b249d45d9a7",
     "packages": [
         {
             "name": "altcha-org/altcha",
@@ -6178,16 +6178,16 @@
         },
         {
             "name": "mspirkov/yii2-phpstan",
-            "version": "0.17.0",
+            "version": "0.18.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/mspirkov/yii2-phpstan.git",
-                "reference": "40dd2195a56ed11bc0243f86a647d9d3a96a8008"
+                "reference": "019a7701d9bd2bbab5f00258fbcb17d232ae95c6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/mspirkov/yii2-phpstan/zipball/40dd2195a56ed11bc0243f86a647d9d3a96a8008",
-                "reference": "40dd2195a56ed11bc0243f86a647d9d3a96a8008",
+                "url": "https://api.github.com/repos/mspirkov/yii2-phpstan/zipball/019a7701d9bd2bbab5f00258fbcb17d232ae95c6",
+                "reference": "019a7701d9bd2bbab5f00258fbcb17d232ae95c6",
                 "shasum": ""
             },
             "require": {
@@ -6249,9 +6249,9 @@
             ],
             "support": {
                 "issues": "https://github.com/mspirkov/yii2-phpstan/issues",
-                "source": "https://github.com/mspirkov/yii2-phpstan/tree/0.17.0"
+                "source": "https://github.com/mspirkov/yii2-phpstan/tree/0.18.0"
             },
-            "time": "2026-10-30T18:14:52+00:00"
+            "time": "2026-11-16T19:54:38+00:00"
         },
         {
             "name": "myclabs/deep-copy",
