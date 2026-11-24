@@ -132,6 +132,14 @@ final class EmailValidatorTest extends TestCase {
 
     public static function getValidateAttributeBlacklistedHostTestCases(): Generator {
         yield 'seznam.cz' => ['user@seznam.cz', false];
+        yield 'outlook.com' => ['user@outlook.com', false];
+        yield 'hotmail.com' => ['user@hotmail.com', false];
+        yield 'live.com' => ['user@live.com', false];
+        yield 'msn.com' => ['user@msn.com', false];
+        yield 'regional outlook domain' => ['user@hotmail.co.uk', false];
+        yield 'host in a different case' => ['user@Outlook.com', false];
+        yield 'host ending with a blacklisted name' => ['user@myoutlook.com', true];
+        yield 'host starting with a blacklisted name' => ['user@livejournal.com', true];
         yield 'valid' => ['valid@google.com', true];
     }
 

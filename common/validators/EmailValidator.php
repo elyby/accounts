@@ -53,13 +53,24 @@ final class EmailValidator extends Validator {
 
         $blacklist = new class extends Validator {
             public $hosts = [
-                'seznam.cz',
+                '/^seznam\.cz$/',
+                // Microsoft rejects our emails
+                '/^outlook\..+$/',
+                '/^hotmail\..+$/',
+                '/^live\..+$/',
+                '/^windowslive\..+$/',
+                '/^msn\..+$/',
+                '/^email\.msn\.com$/',
+                '/^livemail\.tw$/',
+                '/^passport\.com$/',
             ];
 
             protected function validateValue($value): ?array {
-                $host = explode('@', (string)$value)[1];
-                if (in_array($host, $this->hosts, true)) {
-                    return [E::EMAIL_HOST_IS_NOT_ALLOWED, []];
+                $host = mb_strtolower(explode('@', (string)$value)[1]);
+                foreach ($this->hosts as $pattern) {
+                    if (preg_match($pattern, $host) === 1) {
+                        return [E::EMAIL_HOST_IS_NOT_ALLOWED, []];
+                    }
                 }
 
                 return null;
