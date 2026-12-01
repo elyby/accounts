@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace api\tests\functional\dev\applications;
+namespace api\tests\functional\oauth;
 
 use api\tests\_pages\IdentityInfoRoute;
 use api\tests\functional\_steps\OauthSteps;
@@ -64,15 +64,15 @@ class IdentityInfoCest {
         $this->route->info();
         $I->canSeeResponseCodeIs(200);
         $I->canSeeResponseIsJson();
-        $I->canSeeResponseContainsJson([
+        // The exact match is intentional: the third-party applications must not receive any extra fields
+        $I->assertEquals([
             'id' => 1,
             'uuid' => 'df936908-b2e1-544d-96f8-2977ec213022',
             'username' => 'Admin',
             'registeredAt' => 1451775316,
             'profileLink' => 'http://ely.by/u1',
             'preferredLanguage' => 'en',
-        ]);
-        $I->cantSeeResponseJsonMatchesJsonPath('$.email');
+        ], json_decode($I->grabResponse(), true));
     }
 
     public function testGetInfoWithEmail(OauthSteps $I): void {
@@ -81,7 +81,8 @@ class IdentityInfoCest {
         $this->route->info();
         $I->canSeeResponseCodeIs(200);
         $I->canSeeResponseIsJson();
-        $I->canSeeResponseContainsJson([
+        // The exact match is intentional: the third-party applications must not receive any extra fields
+        $I->assertEquals([
             'id' => 1,
             'uuid' => 'df936908-b2e1-544d-96f8-2977ec213022',
             'username' => 'Admin',
@@ -89,7 +90,7 @@ class IdentityInfoCest {
             'profileLink' => 'http://ely.by/u1',
             'preferredLanguage' => 'en',
             'email' => 'admin@ely.by',
-        ]);
+        ], json_decode($I->grabResponse(), true));
     }
 
 }

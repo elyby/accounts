@@ -28,7 +28,6 @@ class AccountInfo extends BaseAccountForm {
             'id' => $account->id,
             'uuid' => $account->uuid,
             'username' => $account->username,
-            'isOtpEnabled' => (bool)$account->is_otp_enabled,
             'registeredAt' => $account->created_at,
             'lang' => $account->lang,
             'elyProfileLink' => $account->getProfileLink(),
@@ -45,6 +44,7 @@ class AccountInfo extends BaseAccountForm {
         }
 
         if ($this->user->can(P::OBTAIN_EXTENDED_ACCOUNT_INFO, $authManagerParams)) {
+            $response['isOtpEnabled'] = (bool)$account->is_otp_enabled;
             $response['isActive'] = !in_array($account->status, [Account::STATUS_REGISTERED, Account::STATUS_BANNED]);
             $response['isDeleted'] = $account->status === Account::STATUS_DELETED;
             $response['passwordChangedAt'] = $account->password_changed_at;
