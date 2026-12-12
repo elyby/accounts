@@ -19,6 +19,7 @@ final class InternalScopeRepository implements ScopeRepositoryInterface {
     private const array ALLOWED_SCOPES = [
         P::CHANGE_ACCOUNT_USERNAME,
         P::CHANGE_ACCOUNT_PASSWORD,
+        P::CHANGE_ACCOUNT_EMAIL,
         P::BLOCK_ACCOUNT,
         self::INTERNAL_ACCOUNT_INFO,
         P::ESCAPE_IDENTITY_VERIFICATION,

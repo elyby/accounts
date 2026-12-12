@@ -35,9 +35,10 @@ class AccountsRoute extends BasePage {
         ]);
     }
 
-    public function changeEmail(int $accountId, $key = null): void {
+    public function changeEmail(int $accountId, ?string $email = null, $key = null): void {
         $this->getActor()->sendPOST("/api/v1/accounts/{$accountId}/email", [
             'key' => $key,
+            'email' => $email,
         ]);
     }
 
