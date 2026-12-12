@@ -15,7 +15,7 @@ class ChangeEmailForm extends AccountActionForm {
     /**
      * Allows bypass email verification. Used only by the a client trusted to skip the identity verification.
      */
-    public mixed $email;
+    public mixed $email = null;
 
     public function rules(): array {
         return [
