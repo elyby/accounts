@@ -32,7 +32,7 @@ variables:
 
 .installSentry: &installSentry |-
   apk add --update-cache --upgrade curl bash
-  curl -sL https://sentry.io/get-cli/ | bash
+  curl -sL https://sentry.io/get-cli/ | SENTRY_CLI_VERSION="${SENTRY_CLI_VERSION:-3.8.4}" bash
 
 .setupSSH: &setupSSH |-
   mkdir ~/.ssh
